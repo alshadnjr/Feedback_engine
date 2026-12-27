@@ -126,3 +126,39 @@ def test_judge_view_as_applies_the_persona_rules(app_env, monkeypatch, page, den
     text = " ".join(m.value for m in at.markdown)
     assert "pe-preview" in text  # the preview banner says whose view this is
     assert ("pe-state denied" in text) is denied
+
+
+def _hub_script():
+    import streamlit as st
+
+    from feedback_engine.r5.personas.roles import PERSONA_PAGES
+    from feedback_engine.r5.personas.ui import pages as P
+    from feedback_engine.r5.product import app as base_app
+
+    # the same keys the shell registers: sign-in, the role pages, every dashboard page and the /login alias
+    keys = ["signin", *PERSONA_PAGES, *[d.key for d in base_app.page_defs()], "login"]
+    pages: dict = {}
+
+    def hub():
+        P.render_judge_hub(None, [], None, None, pages)
+
+    for key in keys:
+        pages[key] = st.Page(hub if key == "judge_hub" else (lambda: None), title=key, url_path=key,
+                             default=key == "judge_hub")  # fmt: skip
+    st.navigation(list(pages.values()), position="hidden").run()
+
+
+def test_judge_hub_counts_every_dashboard_page_and_no_sign_in_address():
+    """The /login alias of the sign-in page used to be counted, so the tile said 17."""
+    import re
+
+    from streamlit.testing.v1 import AppTest
+
+    from feedback_engine.r5.product import app as base_app
+
+    at = AppTest.from_function(_hub_script, default_timeout=60)
+    at.run()
+    assert not at.exception
+    html = " ".join(m.value for m in at.markdown)
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
+    assert re.search(rf"Dashboard pages {len(base_app.page_defs())} every existing page", text), text[-900:]

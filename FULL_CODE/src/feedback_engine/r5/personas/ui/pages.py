@@ -10,6 +10,7 @@ from typing import Any
 
 import pandas as pd
 
+from ...product import app as base_app
 from ...product.pii import mask_pii
 from ...product.review_store import ReviewStore
 from ...product.view_model import escalation_rule
@@ -19,7 +20,6 @@ from ..roles import (
     CALL_CHANNEL,
     FUNCTION_OWNER,
     FUNCTIONS,
-    PERSONA_PAGES,
     REGIONAL_MANAGER,
     ROLE_ICON,
     ROLE_LABEL,
@@ -718,7 +718,7 @@ def render_judge_hub(p: PCtx, personas: list, on_view_as, on_start_demo, pages: 
     )
     st.markdown(K.tiles([
         ("Roles to preview", len(JUDGE_TOUR), "real pages, scope and HR rule", "users"),
-        ("Dashboard pages", len([k for k in pages if k not in ("signin",) and k not in PERSONA_PAGES]), "every existing page", "gauge"),
+        ("Dashboard pages", len(base_app.page_defs()), "every existing page", "gauge"),
         ("Guided walk-through", "12 steps", "the judge demo script", "flow-arrow"),
         ("Audit", "on", "every sign-in and action is logged", "list-checks"),
     ]), unsafe_allow_html=True)  # fmt: skip

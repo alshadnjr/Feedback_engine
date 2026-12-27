@@ -19,7 +19,7 @@ Team ZE26R13's submission for **ZENITH'26 RT-05 (R5): Voice of Store**. **This i
 Recorded from the live hosted deployment at [https://feedbackengine.perfectionists.me](https://feedbackengine.perfectionists.me) using the password-free **Sign in as the judge** button (no passwords, loading screens, or personal data shown). The 60-second captioned walkthrough covers five fully loaded pages: **Executive overview**, **Operational overview**, **Regional brief**, **Safety review queue**, and **Incident explorer** (*Emerging issues* was omitted from the recording because it returned an HTTP 502 connection error on the hosted deployment while re-running the detector live).
 
 - **View-only hosted demo:** The hosted app displays *"saving, assigning and user changes are switched off"* on synthetic organiser-generated RT-05 data. Local runs with `ENABLE_PERSONAS=1` use a writable SQLite store.
-- **Role-based access:** Sign-in offers six roles plus the one-click judge account. The sidebar exposes **26 visible pages** (`1` Home, `10` role pages, and `15` dashboard pages). *Note:* the Judge hub tile currently displays **17** dashboard pages because `personas/ui/pages.py` excludes `"signin"` and the 10 role pages but also counts the `"login"` route alias registered in `personas/ui/shell.py` (`1` Home + `15` dashboard pages + `1` alias = `17`).
+- **Role-based access:** Sign-in offers six roles plus the one-click judge account. The sidebar exposes **26 visible pages** (`1` Home, `10` role pages, and `15` dashboard pages).
 
 ![Home page of the Feedback Engine dashboard](FULL_CODE/docs/r5/screenshots/home.png)
 
